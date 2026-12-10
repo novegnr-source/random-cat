@@ -1,16 +1,38 @@
-"use server"
+// "use server"
 
-import {CAT_API_KEY} from "./env";
+// import {CAT_API_KEY} from "./env";
 
-type image = {
+// type image = {
+//   url: string;
+// };
+
+// export async function fetchImage(): Promise<image> {
+//   const res = await fetch("https://api.thecatapi.com/v1/images/search", {
+//     headers: { "x-api-key": CAT_API_KEY },
+//   });
+//   const images = await res.json();
+//   console.log("fetchImage:画像情報を取得しました", images);
+//   return images[0];
+// } 
+
+
+import { CAT_API_KEY } from "./env";
+
+type Image = {
   url: string;
 };
 
-export async function fetchImage(): Promise<image> {
-  const res = await fetch("https://api.thecatapi.com/v1/images/search", {
-    headers: { "x-api-key": CAT_API_KEY },
-  });
+export async function fetchImage(): Promise<Image> {
+  const res = await fetch(
+    "https://api.thecatapi.com/v1/images/search",
+    {
+      headers: {
+        "x-api-key": CAT_API_KEY,
+      },
+      cache: "no-store",
+    }
+  );
+
   const images = await res.json();
-  console.log("fetchImage:画像情報を取得しました", images);
   return images[0];
-} 
+}
